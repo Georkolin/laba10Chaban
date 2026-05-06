@@ -1,0 +1,22 @@
+services:
+  db:
+    container_name: pg_db
+    image: postgres:18-alpine3.23
+    restart: always
+    environment:
+      POSTGRES_DB: pharmacy_db
+      POSTGRES_USER: pharmacy_user
+      POSTGRES_PASSWORD: pharmacy_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql
+
+  adminer:
+    container_name: my_adminer
+    image: adminer
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
